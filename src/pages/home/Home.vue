@@ -57,9 +57,7 @@ const previewImage = ref('')
           />
 
           <path
-            d="M 0 374
-               H 480
-               A 90 90 0 0 1 570 464"
+            d="M 0 364 H 480 A 90 90 0 0 1 570 454"
             fill="none"
             stroke="currentColor"
             stroke-width="22"
@@ -240,58 +238,40 @@ const previewImage = ref('')
 
     </div>
 
-    <!-- About Me -->
+   <!-- About Me -->
+<div class="absolute right-0 top-0 z-20 h-16 w-40 md:h-24 md:w-[30.303%]">
+  <svg
+    viewBox="0 0 400 96"
+    preserveAspectRatio="none"
+    class="pointer-events-none absolute inset-0 h-full w-full text-soft-olive md:overflow-visible"
+    aria-hidden="true"
+  >
+    <path
+      d="M 28 -80 V 12 A 56 56 0 0 0 84 68 H 400"
+      class="md:hidden"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="40"
+      vector-effect="non-scaling-stroke"
+    />
 
-    <div class="absolute right-0 top-0 z-50 h-16 w-40 md:h-24 md:w-[36%]">
+    <path
+      d="M 0 -12 V 12 A 56 56 0 0 0 56 68 H 400"
+      class="hidden md:block"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1"
+      vector-effect="non-scaling-stroke"
+    />
+  </svg>
 
-      <!-- Geometria About Me desktop -->
-<svg
-  viewBox="0 0 400 96"
-  preserveAspectRatio="none"
-  class="pointer-events-none absolute inset-0 hidden h-full w-full text-soft-olive md:block"
-  aria-hidden="true"
->
-  <path
-    d="M 28 -80
-       V 12
-       A 56 56 0 0 0 84 68
-       H 400"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="40"
-    vector-effect="non-scaling-stroke"
-  />
-</svg>
-
-<!-- Geometria About Me mobile -->
-<svg
-  viewBox="0 0 320 100"
-  preserveAspectRatio="none"
-  class="pointer-events-none absolute right-0 top-0 h-24 w-screen text-soft-olive md:hidden"
-  aria-hidden="true"
->
-  <path
-    d="M -20 45
-       H 275
-       A 65 65 0 0 0 340 -20"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="32"
-    vector-effect="non-scaling-stroke"
-  />
-</svg>
-
-      <Button
-        variant="ghost"
-        as-child
-        class="absolute right-6 top-[65%] md:top-[71%] z-10 h-10 -translate-y-1/2 rounded-none text-warm-white hover:bg-deep-brown hover:text-warm-white md:right-24 md:text-lg"
-      >
-        <RouterLink to="/about-me">
-          ABOUT ME
-        </RouterLink>
-      </Button>
-
-    </div>
+  <RouterLink
+    to="/about-me"
+    class="absolute right-6 top-[71%] flex h-10 -translate-y-1/2 items-center px-3 text-sm font-medium text-warm-white hover:underline md:right-24 md:top-[calc(70.833%_-_4px)] md:h-auto md:-translate-y-full md:px-0 md:pb-1 md:text-lg md:text-[#697044]"
+  >
+    ABOUT ME
+  </RouterLink>
+</div>
 
   </main>
 </template>

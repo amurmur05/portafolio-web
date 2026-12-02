@@ -38,31 +38,31 @@ const setViews = {
         </Transition>
       </div>
 
-      <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <span class="text-xl font-bold">Scenographic Set</span>
+      <figcaption class="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+  <span class="text-xl font-bold">Scenographic Set</span>
 
-        <div class="flex flex-wrap gap-4 text-sm">
-          <button
-            type="button"
-            :aria-pressed="setView === 'front'"
-            :class="{ underline: setView === 'front' }"
-            class="cursor-pointer underline-offset-4 hover:underline"
-            @click="setView = 'front'"
-          >
-            Front View
-          </button>
+  <div class="grid grid-cols-2 gap-2 text-sm sm:flex">
+    <button
+      type="button"
+      :aria-pressed="setView === 'front'"
+      :class="setView === 'front' ? 'bg-deep-wine font-bold' : 'hover:bg-deep-brown'"
+      class="min-h-11 cursor-pointer border border-warm-white px-3 py-2"
+      @click="setView = 'front'"
+    >
+      Front View
+    </button>
 
-          <button
-            type="button"
-            :aria-pressed="setView === 'angle'"
-            :class="{ underline: setView === 'angle' }"
-            class="cursor-pointer underline-offset-4 hover:underline"
-            @click="setView = 'angle'"
-          >
-            Three-Quarter View
-          </button>
-        </div>
-      </figcaption>
+    <button
+      type="button"
+      :aria-pressed="setView === 'angle'"
+      :class="setView === 'angle' ? 'bg-deep-wine font-bold' : 'hover:bg-deep-brown'"
+      class="min-h-11 cursor-pointer border border-warm-white px-3 py-2"
+      @click="setView = 'angle'"
+    >
+      Three-Quarter View
+    </button>
+  </div>
+</figcaption>
     </figure>
 
     <div class="mt-12 grid items-start gap-8 md:grid-cols-2">

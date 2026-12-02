@@ -12,7 +12,7 @@
     />
     <figcaption class="mt-2 text-sm">Perspective View</figcaption>
   </figure>
-  <div class="mt-6 grid gap-6 sm:grid-cols-3">
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
   <figure>
     <img
       src="/projects/sketchup/table-front.png"
@@ -53,7 +53,7 @@
     />
     <figcaption class="mt-2 text-sm">Assembled View</figcaption>
   </figure>
-  <div class="mt-6 grid gap-6 sm:grid-cols-2">
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
   <figure>
     <img
       src="/projects/sketchup/bookshelf-white.png"
