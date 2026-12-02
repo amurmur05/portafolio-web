@@ -1,10 +1,12 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
-const artworkDialog = ref(null)
-const selectedArtwork = ref(null)
+type Artwork = { file: string; alt: string; caption: string }
 
-function openArtwork(event, image) {
+const artworkDialog = ref<HTMLDialogElement | null>(null)
+const selectedArtwork = ref<Artwork | null>(null)
+
+function openArtwork(event: MouseEvent, image: Artwork) {
   if (
     event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
     !artworkDialog.value
@@ -42,7 +44,7 @@ const carousel = [
   },
 ]
 
-function goToSection(id) {
+function goToSection(id: string) {
   const section = document.getElementById(id)
   if (!section) return
 
@@ -53,10 +55,12 @@ function goToSection(id) {
 }
 const artworks = [...infographic, ...carousel]
 
-function stepArtwork(direction) {
+function stepArtwork(direction: number) {
+  if (!selectedArtwork.value) return
+
   const index = artworks.indexOf(selectedArtwork.value)
   selectedArtwork.value =
-    artworks[(index + direction + artworks.length) % artworks.length]
+    artworks[(index + direction + artworks.length) % artworks.length] ?? null
 }
 </script>
 
@@ -135,7 +139,7 @@ function stepArtwork(direction) {
     class="graphic-preview__front"
   >
     <img
-      :src="assets + infographic[0].file"	@click="openArtwork($event, image)"
+      :src="assets + infographic[0].file"	
       alt="Open the full Sustainable Soil Management infographic in a new tab"
       class="block max-h-[22rem] max-w-full object-contain md:max-h-[min(49vh,33rem)]"
     />
@@ -183,7 +187,7 @@ function stepArtwork(direction) {
             :key="image.file"
             :class="{ 'md:col-span-2': index === 0 }"
           >
-            <a :href="assets + image.file" target="_blank" rel="noopener" class="block">
+            <a :href="assets + image.file" target="_blank" rel="noopener" class="block" @click="openArtwork($event, image)">
               <img
                 :src="assets + image.file"
                 :alt="image.alt"
@@ -235,6 +239,8 @@ function stepArtwork(direction) {
   ref="artworkDialog"
   class="artwork-dialog"
   aria-label="Artwork preview"
+  @keydown.left.prevent="stepArtwork(-1)"
+@keydown.right.prevent="stepArtwork(1)"
 >
   <div v-if="selectedArtwork">
     <div class="mb-3 flex items-center justify-between gap-4 text-sm">
